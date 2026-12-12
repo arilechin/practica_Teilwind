@@ -1,0 +1,235 @@
+/* ===================================
+   Breakpoints Media Queries
+   =================================== */
+
+/* Mobile First - Base (< 640px) */
+@media (max-width: 639px) {
+    body {
+        font-size: 14px;
+    }
+    
+    h1 {
+        line-height: 1.4;
+    }
+}
+
+/* Tablet (640px - 1023px) */
+@media (min-width: 640px) and (max-width: 1023px) {
+    body {
+        font-size: 15px;
+    }
+    
+    .kpi-value {
+        font-size: 1.75rem;
+        line-height: 2rem;
+    }
+}
+
+/* Desktop (≥ 1024px) */
+@media (min-width: 1024px) {
+    body {
+        font-size: 16px;
+    }
+    
+    .kpi-value {
+        font-size: 2rem;
+        line-height: 2.5rem;
+    }
+}
+
+/* ===================================
+   KPI Card Styles
+   =================================== */
+
+.kpi-card {
+    /* Base styling - complements Tailwind classes */
+    position: relative;
+    overflow: hidden;
+    
+    /* Smooth transitions */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.kpi-card::before {
+    /* Subtle gradient background enhancement */
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, transparent 0%, rgba(255, 255, 255, 0.5) 100%);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.kpi-card:hover::before {
+    opacity: 1;
+}
+
+.kpi-card:hover {
+    /* Enhanced hover effect */
+    transform: translateY(-2px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+                0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* KPI Card title styling */
+.kpi-title {
+    letter-spacing: 0.05em;
+    font-weight: 600;
+    color: #4b5563;
+}
+
+/* KPI Card value styling */
+.kpi-value {
+    font-weight: 700;
+    color: #111827;
+    margin: 0.75rem 0;
+    letter-spacing: -0.01em;
+}
+
+/* KPI Card indicator styling */
+.kpi-indicator {
+    display: flex;
+    align-items: center;
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0.25rem 0;
+}
+
+.kpi-indicator svg {
+    width: 1rem;
+    height: 1rem;
+    margin-right: 0.5rem;
+    flex-shrink: 0;
+}
+
+/* ===================================
+   KPI Icon Container
+   =================================== */
+
+.kpi-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    flex-shrink: 0;
+}
+
+.kpi-icon svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    stroke-width: 2;
+}
+
+/* ===================================
+   Color Variants
+   =================================== */
+
+.kpi-blue .kpi-icon {
+    background-color: #dbeafe;
+}
+
+.kpi-blue .kpi-icon svg {
+    color: #2563eb;
+}
+
+.kpi-blue .kpi-indicator {
+    color: #0ea5e9;
+}
+
+.kpi-green .kpi-icon {
+    background-color: #dcfce7;
+}
+
+.kpi-green .kpi-icon svg {
+    color: #16a34a;
+}
+
+.kpi-green .kpi-indicator {
+    color: #22c55e;
+}
+
+.kpi-purple .kpi-icon {
+    background-color: #e9d5ff;
+}
+
+.kpi-purple .kpi-icon svg {
+    color: #9333ea;
+}
+
+.kpi-purple .kpi-indicator {
+    color: #a855f7;
+}
+
+.kpi-orange .kpi-icon {
+    background-color: #fed7aa;
+}
+
+.kpi-orange .kpi-icon svg {
+    color: #ea580c;
+}
+
+.kpi-orange .kpi-indicator {
+    color: #f97316;
+}
+
+/* ===================================
+   Responsive Adjustments
+   =================================== */
+
+@media (max-width: 639px) {
+    .kpi-card {
+        margin-bottom: 0.5rem;
+    }
+    
+    .kpi-title {
+        font-size: 0.75rem;
+    }
+    
+    .kpi-value {
+        font-size: 1.5rem;
+        line-height: 2rem;
+    }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+    .kpi-card {
+        margin-bottom: 0.75rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .kpi-card {
+        margin-bottom: 1rem;
+    }
+}
+
+/* ===================================
+   Focus States (Accessibility)
+   =================================== */
+
+.kpi-card:focus-within {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+}
+
+/* ===================================
+   Print Styles
+   =================================== */
+
+@media print {
+    .kpi-card {
+        box-shadow: none;
+        border: 1px solid #e5e7eb;
+        page-break-inside: avoid;
+    }
+    
+    .kpi-card:hover {
+        transform: none;
+        box-shadow: none;
+    }
+}
